@@ -1,0 +1,40 @@
+[
+  {
+    "id": "savings",
+    "name": "Savings",
+    "type": "savings",
+    "expectedReturnRate": 1.5,
+    "volatility": 0.2,
+    "riskLevel": "very_low",
+    "liquidity": "high"
+  },
+  {
+    "id": "bond-treasury",
+    "name": "Treasury Bond",
+    "type": "bond",
+    "expectedReturnRate": 4,
+    "volatility": 1.2,
+    "riskLevel": "low",
+    "liquidity": "medium"
+  },
+  {
+    "id": "index-spy",
+    "name": "SPY Index Fund",
+    "type": "index",
+    "ticker": "SPY",
+    "expectedReturnRate": 7,
+    "volatility": 8,
+    "riskLevel": "medium",
+    "liquidity": "high"
+  },
+  {
+    "id": "crypto-btc",
+    "name": "Crypto High Beta",
+    "type": "crypto",
+    "ticker": "BTC",
+    "expectedReturnRate": 12,
+    "volatility": 22,
+    "riskLevel": "very_high",
+    "liquidity": "high"
+  }
+]

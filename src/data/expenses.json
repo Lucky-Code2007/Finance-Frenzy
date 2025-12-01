@@ -1,0 +1,8 @@
+{
+  "subscriptions": [
+    { "name": "Netflix", "monthly": 15 },
+    { "name": "Spotify", "monthly": 11 },
+    { "name": "Amazon Prime", "monthly": 15 },
+    { "name": "iCloud Storage", "monthly": 3 }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "coffee-cart",
+    "name": "Coffee Cart",
+    "industry": "Food",
+    "startupCost": 8500,
+    "fixedCostsPerYear": 6000,
+    "variableCostRate": 0.35,
+    "revenuePerYear": 28000,
+    "employees": 1,
+    "growthRate": 0.08,
+    "riskFactor": 0.1,
+    "cashBalance": 0
+  },
+  {
+    "id": "lawn-care",
+    "name": "Lawn Care Crew",
+    "industry": "Services",
+    "startupCost": 3500,
+    "fixedCostsPerYear": 1800,
+    "variableCostRate": 0.25,
+    "revenuePerYear": 18000,
+    "employees": 0,
+    "growthRate": 0.06,
+    "riskFactor": 0.08,
+    "cashBalance": 0
+  }
+]

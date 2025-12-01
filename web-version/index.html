@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Frenzy - Financial Life Simulator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+        :root {
+            --page: #050814;
+            --panel: rgba(255, 255, 255, 0.08);
+            --card: rgba(16, 24, 46, 0.82);
+            --muted: #c7d3f3;
+            --text: #f6f8ff;
+            --accent: #7c6bff;
+            --accent-2: #5ae6b6;
+            --stroke: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --shadow: 0 25px 60px rgba(5, 11, 30, 0.35);
+            --radius: 18px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 28px;
+            color: var(--text);
+            background: radial-gradient(circle at 18% 18%, rgba(124, 107, 255, 0.16), transparent 36%),
+                        radial-gradient(circle at 78% 8%, rgba(90, 230, 182, 0.14), transparent 40%),
+                        linear-gradient(135deg, #060915, #0b1020 50%, #050814 90%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(124, 107, 255, 0.05), transparent 22%),
+                radial-gradient(circle at 82% 12%, rgba(90, 230, 182, 0.05), transparent 20%);
+            background-size: 420px 420px, 360px 360px;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: -2;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 28px;
+            box-shadow: 0 18px 48px rgba(5, 11, 30, 0.35);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            position: relative;
+        }
+        .header {
+            position: relative;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            border-bottom: 1px solid var(--stroke);
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(124,107,255,0.16), transparent 42%);
+            opacity: 0.45;
+            z-index: 0;
+        }
+        .header-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: 18px;
+            align-items: center;
+        }
+        .brand-stack .logo-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #7c6bff, #5ae6b6);
+            color: #050814;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            box-shadow: 0 10px 30px rgba(124, 107, 255, 0.4);
+            margin-bottom: 12px;
+        }
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            font-size: 11px;
+            color: #0a0f24;
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #0a0f24;
+        }
+        .lede {
+            color: #1f2a46;
+            max-width: 620px;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+        .hero-tags {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .pill {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(124,107,255,0.15);
+            border: 1px solid rgba(124,107,255,0.3);
+            font-weight: 600;
+            font-size: 13px;
+            color: #0a0f24;
+        }
+        .pill.alt {
+            background: rgba(90,230,182,0.1);
+            border-color: rgba(90,230,182,0.4);
+            color: #d0fff1;
+        }
+        .trophy-card {
+            background: var(--panel);
+            border: 1px solid var(--stroke);
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .score-label {
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .score-value {
+            font-size: 34px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        .score-meter {
+            background: rgba(255,255,255,0.08);
+            border-radius: 14px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .score-meter span {
+            display: block;
+            height: 100%;
+            width: 78%;
+            background: linear-gradient(90deg, #5ae6b6, #7c6bff);
+            border-radius: 14px;
+            box-shadow: 0 0 18px rgba(124,107,255,0.55);
+        }
+        .meter-caption {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 14px 16px;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::after {
+            content: '';
+            position: absolute;
+            inset: auto -10% -40% auto;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(124,107,255,0.25), transparent 70%);
+            filter: blur(8px);
+        }
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #12213f;
+        }
+        .stat-value {
+            margin-top: 6px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a0f24;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            padding: 18px 20px 10px;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: linear-gradient(180deg, rgba(5,8,20,0.92), rgba(5,8,20,0.75));
+            backdrop-filter: blur(10px);
+        }
+        .tab {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            white-space: nowrap;
+            font-weight: 600;
+            color: #eaf0ff;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .tab:hover {
+            color: var(--text);
+            border-color: rgba(124,107,255,0.4);
+            transform: translateY(-2px);
+        }
+        .tab.active {
+            color: #0a0f24;
+            border-color: rgba(255,255,255,0.85);
+            background: linear-gradient(135deg, #f6f8ff, #c6f5e3);
+            box-shadow: 0 12px 28px rgba(255,255,255,0.35);
+        }
+        .tab-content {
+            display: none;
+            padding: 22px;
+            min-height: 520px;
+            max-height: 640px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.02);
+            border-top: 1px solid var(--stroke);
+        }
+        .tab-content.active { display: block; }
+        .event-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(124,107,255,0.35);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .event-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .event-desc {
+            font-size: 14px;
+            color: #e6ebff;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .event-age {
+            font-size: 12px;
+            color: #c7d3f3;
+        }
+        .age-button {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(120deg, #5ae6b6, #7c6bff);
+            color: #050814;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 18px 48px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 15px 45px rgba(124, 107, 255, 0.35);
+            z-index: 1000;
+            transition: all 0.28s ease;
+        }
+        .age-button:hover {
+            transform: translateX(-50%) translateY(-3px) scale(1.02);
+            box-shadow: 0 25px 55px rgba(90,230,182,0.35);
+        }
+        .age-button:active { transform: translateX(-50%) scale(0.97); }
+        .age-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 20, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: linear-gradient(145deg, #0f1530, #0a0f24);
+            border-radius: 18px;
+            padding: 28px;
+            max-width: 520px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+            border: 1px solid var(--stroke);
+        }
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .modal-desc {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+        .choice-button {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.12);
+            color: #0a0f24;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+        .choice-button:hover {
+            border-color: rgba(124,107,255,0.5);
+            background: linear-gradient(135deg, #f6f8ff, #c6f5e3);
+            transform: translateY(-1px);
+        }
+        .choice-button.small {
+            width: auto;
+            padding: 8px 14px;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .choice-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .portfolio-chart {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, rgba(124,107,255,0.12), rgba(90,230,182,0.12));
+            border-radius: 14px;
+            margin-top: 12px;
+            position: relative;
+            border: 1px solid var(--stroke);
+        }
+        .close-modal {
+            margin-top: 16px;
+            padding: 12px 22px;
+            background: linear-gradient(120deg, #7c6bff, #5ae6b6);
+            color: #050814;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .section-card {
+            background: rgba(15, 18, 34, 0.9);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.22);
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--stroke);
+            color: var(--text);
+        }
+        .info-row:last-child { border-bottom: none; }
+        .positive { color: #4ade80; font-weight: 700; }
+        .negative { color: #f87171; font-weight: 700; }
+        .warning { color: #f7b731; font-weight: 700; }
+        .ai-hero {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 16px;
+            padding: 22px;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--stroke);
+        }
+        .ai-mentor-card {
+            background: linear-gradient(150deg, #0c1028, #131c3c);
+            color: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 20px 35px rgba(17, 12, 46, 0.32);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.14);
+        }
+        .ai-mentor-card::after {
+            content: '';
+            position: absolute;
+            inset: -40% auto auto -30%;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(233,30,99,0.3), transparent 70%);
+            opacity: 0.8;
+            z-index: 0;
+        }
+        .ai-mentor-shell {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .ai-avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #5ae6b6, #7c6bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.3);
+        }
+        .ai-voice h2 {
+            font-size: 14px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: rgba(255,255,255,0.7);
+        }
+        .ai-voice p {
+            font-size: 20px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        .ai-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .ai-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .ai-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .insight-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--stroke);
+            box-shadow: 0 10px 25px rgba(17, 12, 46, 0.08);
+        }
+        .decision-queue {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .decision-card {
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--stroke);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        }
+        .decision-card.active {
+            border-color: rgba(124,107,255,0.6);
+            box-shadow: 0 8px 18px rgba(233,30,99,0.22);
+        }
+        .decision-card small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+        }
+        .ai-quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ai-quick-actions .choice-button {
+            border-color: rgba(99, 102, 241, 0.2);
+            background: rgba(255,255,255,0.08);
+        }
+        .ai-quick-actions .choice-button:hover {
+            border-color: #6366F1;
+            background: rgba(99, 102, 241, 0.14);
+        }
+        .groups-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(17, 23, 39, 0.08);
+            margin-bottom: 16px;
+            border: 1px solid var(--stroke);
+        }
+        .groups-header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .group-card {
+            border-radius: 14px;
+            padding: 14px;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .group-card small { opacity: 0.8; }
+        .groups-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .groups-actions .choice-button { flex: 1; text-align: center; }
+        .group-detail { margin-top: 18px; }
+        .group-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        .metric-pill {
+            background: #111827;
+            color: white;
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .metric-pill span {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+        }
+        .metric-pill strong { font-size: 20px; }
+        .progress-pill {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border: 1px solid var(--stroke);
+        }
+        .progress-track {
+            height: 8px;
+            background: rgba(148,163,184,0.25);
+            border-radius: 999px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c6bff, #5ae6b6);
+        }
+        .user-table { margin-top: 12px; }
+        .user-card {
+            border: 1px solid var(--stroke);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.02);
+            box-shadow: 0 5px 15px rgba(15,23,42,0.16);
+        }
+        .user-card h4 { margin-bottom: 6px; }
+        .user-card strong { color: #fff; }
+        .user-detail-panel {
+            margin-top: 16px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.02);
+            padding: 16px;
+            box-shadow: 0 12px 24px rgba(15,23,42,0.1);
+            border: 1px solid var(--stroke);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(99,102,241,0.12);
+            color: #cbd5ff;
+            font-size: 12px;
+            margin-right: 8px;
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+        .invest-headline {
+            padding: 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            color: #f8fafc;
+            margin-bottom: 18px;
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.35);
+        }
+        .invest-headline .headline-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.7;
+        }
+        .invest-headline .headline-value {
+            font-size: 34px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        .headline-delta {
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .headline-delta.positive { color: #4ade80; }
+        .headline-delta.negative { color: #f87171; }
+        .invest-headline .headline-context {
+            margin-top: 12px;
+            font-size: 12px;
+            opacity: 0.7;
+            display: flex;
+            justify-content: space-between;
+        }
+        .invest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            border-radius: 14px;
+            padding: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--stroke);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.18);
+        }
+        .metric-card .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+        }
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 8px 0;
+            color: #fff;
+        }
+        .metric-card .delta {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .metric-card .delta.positive { color: #16a34a; }
+        .metric-card .delta.negative { color: #dc2626; }
+        .stock-card {
+            border-radius: 16px;
+            padding: 18px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--stroke);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            margin-bottom: 14px;
+        }
+        .stock-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stock-symbol {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+        .stock-card .value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .stock-card .gain {
+            margin: 6px 0;
+            font-weight: 700;
+        }
+        .stock-card .gain.positive { color: #16a34a; }
+        .stock-card .gain.negative { color: #dc2626; }
+        .stock-meta {
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .allocation-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(148,163,184,0.25);
+            border-radius: 999px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        .allocation-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #a78bfa, #ec4899);
+        }
+        .stock-actions { display: flex; gap: 10px; }
+        .stock-actions .choice-button.small { flex: 1; text-align: center; }
+        .opportunity-card {
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid var(--stroke);
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 12px;
+            box-shadow: 0 10px 18px rgba(15,23,42,0.16);
+        }
+        .opportunity-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .risk-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: white;
+        }
+        .risk-pill.low { background: #0ea5e9; }
+        .risk-pill.medium { background: #f97316; }
+        .risk-pill.high { background: #ef4444; }
+        .risk-pill.bullish { background: #8b5cf6; }
+        .opportunity-actions { display: flex; gap: 8px; }
+        .opportunity-actions .choice-button { flex: 1; text-align: center; }
+        .quick-buys {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .quick-buy-card {
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--stroke);
+            background: rgba(255,255,255,0.03);
+        }
+        .quick-buy-card .symbol {
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+        .quick-buy-card button { margin-top: 8px; width: 100%; }
+        .core-index-card {
+            border-radius: 14px;
+            border: 1px dashed rgba(99,102,241,0.6);
+            padding: 12px;
+            background: rgba(99,102,241,0.05);
+        }
+        .debug-log {
+            position: fixed;
+            bottom: 110px;
+            right: 24px;
+            width: 320px;
+            max-height: 220px;
+            overflow-y: auto;
+            background: rgba(5,8,20,0.85);
+            color: #9ef89f;
+            padding: 12px;
+            font-size: 11px;
+            font-family: 'Space Grotesk', monospace;
+            z-index: 9999;
+            display: none;
+            border-radius: 14px;
+            border: 1px solid var(--stroke);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+        }
+        .debug-toggle {
+            position: fixed;
+            bottom: 32px;
+            right: 24px;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.12);
+            color: #e7edff;
+            border: 1px solid var(--stroke);
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .debug-toggle:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 1024px) {
+            body { padding: 16px; }
+            .container { border-radius: 22px; }
+            .header-grid { grid-template-columns: 1fr; }
+            .score-meter span { width: 86%; }
+        }
+        @media (max-width: 768px) {
+            .ai-hero { grid-template-columns: 1fr; }
+            .ai-mentor-shell { flex-direction: column; }
+            .headline-context { flex-direction: column; gap: 6px; }
+            .tabs { position: sticky; top: 0; }
+            .age-button { width: calc(100% - 36px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-grid">
+                <div class="brand-stack">
+                    <div class="logo-badge">FF</div>
+                    <p class="eyebrow">Finance Frenzy</p>
+                    <h1>Build a money life that feels cinematic.</h1>
+                    <p class="lede">Guided by Nova, tuned for bold moves, and wrapped in a flagship-grade interface. Tap into the most stylish financial sandbox on the web.</p>
+                    <div class="hero-tags">
+                        <span class="pill">AI mentor on-call</span>
+                        <span class="pill alt">Live decision queue</span>
+                        <span class="pill">Premium finish</span>
+                    </div>
+                </div>
+                <div class="trophy-card">
+                    <div class="score-label">Trajectory</div>
+                    <div class="score-value">On the rise</div>
+                    <div class="score-meter"><span></span></div>
+                    <div class="meter-caption">
+                        <span>Nova tracking every turn</span>
+                        <span>Stay bold, stay solvent</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Age</div>
+                    <div class="stat-value" id="age">5</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Cash</div>
+                    <div class="stat-value" id="cash">$0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Net Worth</div>
+                    <div class="stat-value" id="netWorth">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-hero">
+            <div class="ai-mentor-card">
+                <div class="ai-mentor-shell" id="aiMentorPanel">
+                    <div class="ai-avatar">🤖</div>
+                    <div class="ai-voice">
+                        <h2>Nova, your AI guide</h2>
+                        <p>Scanning your finances...</p>
+                        <div class="ai-pills">
+                            <span class="ai-chip">Signal: --</span>
+                            <span class="ai-chip">Mood: --</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-feed">
+                <div class="insight-card">
+                    <div class="section-title">Decision Queue</div>
+                    <div id="decisionQueue" class="decision-queue">
+                        <div class="decision-card">No queued choices yet.</div>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="section-title">AI Quick Actions</div>
+                    <div id="aiQuickActions" class="ai-quick-actions">
+                        <button class="choice-button" disabled>Loading actions...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="life" onclick="showTab('life', this)">📅 Life</div>
+            <div class="tab" data-tab="education" onclick="showTab('education', this)">🎓 Education</div>
+            <div class="tab" data-tab="career" onclick="showTab('career', this)">💼 Career</div>
+            <div class="tab" data-tab="assets" onclick="showTab('assets', this)">🏠 Assets</div>
+            <div class="tab" data-tab="investing" onclick="showTab('investing', this)">📈 Investing</div>
+            <div class="tab" data-tab="expenses" onclick="showTab('expenses', this)">💸 Expenses</div>
+            <div class="tab" data-tab="family" onclick="showTab('family', this)">👨‍👩‍👧 Family</div>
+            <div class="tab" data-tab="relationships" onclick="showTab('relationships', this)">❤️ Relationships</div>
+            <div class="tab" data-tab="retirement" onclick="showTab('retirement', this)">🏖️ Retirement</div>
+            <div class="tab" data-tab="groups" onclick="showTab('groups', this)">🛡️ Groups</div>
+        </div>
+
+        <div id="life" class="tab-content active">
+            <div id="events"></div>
+        </div>
+
+        <div id="education" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Education Status</div>
+                <div id="educationInfo"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Available Education Options</div>
+                <div id="educationOptions"></div>
+            </div>
+        </div>
+
+        <div id="career" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Current Job</div>
+                <div id="currentJob"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Available Jobs</div>
+                <div id="availableJobs"></div>
+            </div>
+        </div>
+
+        <div id="assets" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Your Assets</div>
+                <div id="assetsList"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Shop</div>
+                <div id="shopOptions"></div>
+            </div>
+        </div>
+
+        <div id="investing" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Portfolio</div>
+                <div id="portfolio"></div>
+                <canvas id="portfolioChart" class="portfolio-chart" width="600" height="140"></canvas>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Invest</div>
+                <div id="investOptions"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Market Opportunities</div>
+                <div id="stockOpportunities"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Your Stock Holdings</div>
+                <div id="stockHoldings"></div>
+            </div>
+        </div>
+
+        <div id="expenses" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Expense Summary</div>
+                <div id="expenseSummary"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Breakdown</div>
+                <div id="expenseBreakdown"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Budget Control</div>
+                <div id="budgetPanel"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Insurance Selection</div>
+                <div id="insurancePanel"></div>
+            </div>
+        </div>
+
+        <div id="family" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Family Status</div>
+                <div id="familyInfo"></div>
+            </div>
+        </div>
+
+        <div id="relationships" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Connections</div>
+                <div id="relationshipsList"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-title">Recent Moments</div>
+                <div id="relationshipLog"></div>
+            </div>
+        </div>
+
+        <div id="retirement" class="tab-content">
+            <div class="section-card">
+                <div class="section-title">Retirement Accounts</div>
+                <div id="retirementAccounts"></div>
+            </div>
+        </div>
+
+        <div id="groups" class="tab-content">
+            <div id="groupsContent"></div>
+        </div>
+    </div>
+
+    <!-- Debug Log (can be hidden with CSS) -->
+    <div id="debugLog" class="debug-log"></div>
+
+    <button class="age-button" onclick="ageUp()">SYNC NEXT YEAR</button>
+    <button class="debug-toggle" onclick="document.getElementById('debugLog').style.display = document.getElementById('debugLog').style.display === 'none' ? 'block' : 'none'">Debug</button>
+
+    <div id="choiceModal" class="modal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-desc" id="modalDesc"></div>
+            <div id="modalChoices"></div>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

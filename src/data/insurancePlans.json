@@ -1,0 +1,79 @@
+{
+  "health_plans": [
+    {
+      "id": "uhc_bronze",
+      "company": "UnitedHealthcare",
+      "type": "Bronze",
+      "monthlyPremium": 350,
+      "deductible": 7000,
+      "oopMax": 8500,
+      "ageIncreaseFactor": 0.045
+    },
+    {
+      "id": "bluecross_silver",
+      "company": "Blue Cross Blue Shield",
+      "type": "Silver",
+      "monthlyPremium": 420,
+      "deductible": 4500,
+      "oopMax": 7000,
+      "ageIncreaseFactor": 0.05
+    },
+    {
+      "id": "kaiser_gold",
+      "company": "Kaiser Permanente",
+      "type": "Gold",
+      "monthlyPremium": 550,
+      "deductible": 1200,
+      "oopMax": 4500,
+      "ageIncreaseFactor": 0.06
+    }
+  ],
+  "auto_plans": [
+    {
+      "id": "geico_basic",
+      "company": "GEICO",
+      "coverage": "Basic Liability",
+      "monthlyPremiumYoung": 180,
+      "monthlyPremiumAdult": 110,
+      "monthlyPremiumSenior": 140,
+      "accidentForgiveness": false
+    },
+    {
+      "id": "statefarm_standard",
+      "company": "State Farm",
+      "coverage": "Standard Full Coverage",
+      "monthlyPremiumYoung": 220,
+      "monthlyPremiumAdult": 150,
+      "monthlyPremiumSenior": 175,
+      "accidentForgiveness": true
+    }
+  ],
+  "home_plans": [
+    {
+      "id": "allstate_renters",
+      "company": "Allstate",
+      "type": "Renters",
+      "monthlyPremium": 20,
+      "coverage": 30000,
+      "ageIncreaseFactor": 0.01
+    },
+    {
+      "id": "progressive_home",
+      "company": "Progressive",
+      "type": "Homeowners",
+      "monthlyPremium": 80,
+      "coverage": 250000,
+      "ageIncreaseFactor": 0.02
+    }
+  ],
+  "life_plans": [
+    {
+      "id": "newyorklife_term20",
+      "company": "New York Life",
+      "type": "20-Year Term",
+      "monthlyPremiumYoung": 25,
+      "monthlyPremiumAdult": 42,
+      "monthlyPremiumSenior": 95
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+═══════════════════════════════════════════════════════════
+  FIXED! TRY AGAIN NOW
+═══════════════════════════════════════════════════════════
+
+I've fixed the app.json file. Now run this command:
+
+───────────────────────────────────────────────────────────
+
+cd "/Users/lakshyaagarwal/Finance Frenzy" && source ~/.nvm/nvm.sh && ulimit -n 65536 && npx expo start
+
+───────────────────────────────────────────────────────────
+
+This should work now! ✅
+
+Then:
+- Press 'i' for iOS Simulator
+- Or scan QR code with your iPhone (Expo Go app)
+
+═══════════════════════════════════════════════════════════
+

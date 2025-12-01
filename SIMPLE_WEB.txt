@@ -1,0 +1,40 @@
+═══════════════════════════════════════════════════════════
+  SIMPLE WEB VERSION - JUST RUN THIS!
+═══════════════════════════════════════════════════════════
+
+I've created a simple web version that runs in your browser!
+
+───────────────────────────────────────────────────────────
+
+OPTION 1: Using Python (Easiest)
+───────────────────────────────────────────────────────────
+
+cd "/Users/lakshyaagarwal/Finance Frenzy/web-version" && python3 -m http.server 3000
+
+Then open: http://localhost:3000
+
+───────────────────────────────────────────────────────────
+
+OPTION 2: Using Node.js
+───────────────────────────────────────────────────────────
+
+cd "/Users/lakshyaagarwal/Finance Frenzy/web-version" && source ~/.nvm/nvm.sh && npx http-server -p 3000
+
+Then open: http://localhost:3000
+
+───────────────────────────────────────────────────────────
+
+OPTION 3: Just Open the File
+───────────────────────────────────────────────────────────
+
+1. Open Finder
+2. Go to: /Users/lakshyaagarwal/Finance Frenzy/web-version
+3. Double-click: index.html
+4. It will open in your browser!
+
+───────────────────────────────────────────────────────────
+
+That's it! No fancy setup needed. Just a simple HTML file. ✅
+
+═══════════════════════════════════════════════════════════
+

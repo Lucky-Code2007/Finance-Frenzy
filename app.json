@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Finance Frenzy",
+    "slug": "finance-frenzy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#E91E63"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.financefrenzy.app"
+    },
+    "android": {
+      "package": "com.financefrenzy.app"
+    },
+    "scheme": "finance-frenzy"
+  }
+}
+

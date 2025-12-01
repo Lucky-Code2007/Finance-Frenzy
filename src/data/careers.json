@@ -1,0 +1,35 @@
+[
+  {
+    "id": "retail-associate",
+    "title": "Retail Associate",
+    "payType": "salary",
+    "basePay": 26000,
+    "maxPay": 36000,
+    "promotionRate": 0.05,
+    "layoffRisk": 4,
+    "requiredEducation": "high_school",
+    "requiredSkills": { "customerService": 30 }
+  },
+  {
+    "id": "junior-dev",
+    "title": "Junior Developer",
+    "payType": "salary",
+    "basePay": 72000,
+    "maxPay": 135000,
+    "promotionRate": 0.08,
+    "layoffRisk": 6,
+    "requiredEducation": "bachelors",
+    "requiredSkills": { "programming": 50 }
+  },
+  {
+    "id": "apprentice-electrician",
+    "title": "Apprentice Electrician",
+    "payType": "hourly",
+    "basePay": 42000,
+    "maxPay": 82000,
+    "promotionRate": 0.07,
+    "layoffRisk": 3,
+    "requiredEducation": "trade_school",
+    "requiredSkills": { "trade": 40 }
+  }
+]

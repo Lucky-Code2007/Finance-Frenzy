@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════════
+  HOW TO RUN FINANCE FRENZY ON YOUR MAC
+═══════════════════════════════════════════════════════════
+
+EASIEST WAY: Use Your iPhone
+───────────────────────────────────────────────────────────
+
+1. Install "Expo Go" app on your iPhone (free from App Store)
+
+2. Open Terminal (Cmd+Space, type "Terminal")
+
+3. Copy and paste these 3 lines:
+
+   cd "/Users/lakshyaagarwal/Finance Frenzy"
+   source ~/.nvm/nvm.sh
+   npx expo start
+
+4. A QR code will appear in Terminal
+
+5. Open Camera app on iPhone and scan the QR code
+   (or open Expo Go app and scan)
+
+6. The app will load on your phone! ✅
+
+
+───────────────────────────────────────────────────────────
+
+RUN ON MAC (iOS Simulator)
+───────────────────────────────────────────────────────────
+
+Option A: Using Expo (Easiest)
+───────────────────────────────
+1. Open Terminal
+2. Run these commands:
+
+   cd "/Users/lakshyaagarwal/Finance Frenzy"
+   source ~/.nvm/nvm.sh
+   npx expo start
+
+3. When menu appears, press 'i' for iOS simulator
+
+Note: Requires Xcode (install from App Store if needed)
+
+
+Option B: Using React Native CLI
+─────────────────────────────────
+1. Install Xcode from App Store
+2. Open Terminal and run:
+
+   cd "/Users/lakshyaagarwal/Finance Frenzy"
+   source ~/.nvm/nvm.sh
+   npm start
+
+3. Open another Terminal and run:
+
+   cd "/Users/lakshyaagarwal/Finance Frenzy"
+   source ~/.nvm/nvm.sh
+   npm run ios
+
+
+───────────────────────────────────────────────────────────
+
+QUICK COPY-PASTE COMMAND
+───────────────────────────────────────────────────────────
+
+Just copy this entire line into Terminal:
+
+cd "/Users/lakshyaagarwal/Finance Frenzy" && source ~/.nvm/nvm.sh && npx expo start
+
+Then:
+- Press 'i' for iOS simulator
+- Or scan QR code with your iPhone (Expo Go app)
+
+
+───────────────────────────────────────────────────────────
+
+TROUBLESHOOTING
+───────────────────────────────────────────────────────────
+
+If you see "command not found":
+→ Make sure you ran: source ~/.nvm/nvm.sh
+
+If iOS Simulator doesn't open:
+→ Install Xcode from App Store
+→ Or use your iPhone with Expo Go instead
+
+If you see errors:
+→ Try: npm start -- --reset-cache
+
+
+═══════════════════════════════════════════════════════════
+

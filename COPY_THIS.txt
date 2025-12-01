@@ -1,0 +1,28 @@
+═══════════════════════════════════════════════════════════
+  COPY AND PASTE THESE COMMANDS INTO YOUR TERMINAL
+═══════════════════════════════════════════════════════════
+
+STEP 1: Install Expo
+───────────────────────────────────────────────────────────
+cd "/Users/lakshyaagarwal/Finance Frenzy" && source ~/.nvm/nvm.sh && npm install expo
+
+───────────────────────────────────────────────────────────
+
+STEP 2: Fix File Limit (run this first, then restart terminal)
+───────────────────────────────────────────────────────────
+ulimit -n 65536
+
+───────────────────────────────────────────────────────────
+
+STEP 3: Start the App
+───────────────────────────────────────────────────────────
+cd "/Users/lakshyaagarwal/Finance Frenzy" && source ~/.nvm/nvm.sh && ulimit -n 65536 && npx expo start
+
+───────────────────────────────────────────────────────────
+
+THEN:
+- Press 'i' for iOS Simulator
+- Or scan QR code with your iPhone (Expo Go app)
+
+═══════════════════════════════════════════════════════════
+

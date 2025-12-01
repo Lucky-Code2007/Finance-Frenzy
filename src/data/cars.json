@@ -1,0 +1,22 @@
+[
+  {
+    "id": "used-compact",
+    "name": "Used Compact",
+    "price": 6500,
+    "maintenanceCostPerYear": 650,
+    "breakdownRisk": 0.18,
+    "age": 6,
+    "resaleValue": 4000,
+    "financed": false
+  },
+  {
+    "id": "rideshare-hybrid",
+    "name": "Rideshare Hybrid",
+    "price": 21000,
+    "maintenanceCostPerYear": 500,
+    "breakdownRisk": 0.08,
+    "age": 0,
+    "resaleValue": 17500,
+    "financed": true
+  }
+]

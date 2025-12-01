@@ -1,0 +1,10 @@
+{
+  "name": "finance-frenzy-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "dev": "npx http-server -p 3000 -c-1"
+  }
+}
+

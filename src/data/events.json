@@ -1,0 +1,21 @@
+[
+  {
+    "id": "medical-bill",
+    "title": "Medical Bill",
+    "probability": 0.06,
+    "effect": { "moneyDelta": -1200, "healthDelta": -3 },
+    "condition": "health>50"
+  },
+  {
+    "id": "market-crash",
+    "title": "Market dip",
+    "probability": 0.04,
+    "effect": { "investmentsDelta": { "multiplier": 0.92 } }
+  },
+  {
+    "id": "bonus",
+    "title": "Unexpected bonus",
+    "probability": 0.08,
+    "effect": { "moneyDelta": 1500, "happinessDelta": 4 }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "starter-apartment",
+    "name": "Starter Apartment",
+    "type": "apartment",
+    "purchasePrice": 180000,
+    "downPaymentRequired": 18000,
+    "maintenancePerYear": 1800,
+    "appreciationRate": 0.02
+  },
+  {
+    "id": "duplex-rental",
+    "name": "Duplex Rental",
+    "type": "rental_property",
+    "purchasePrice": 320000,
+    "downPaymentRequired": 64000,
+    "maintenancePerYear": 4200,
+    "appreciationRate": 0.025,
+    "rentalIncomePerYear": 32000
+  }
+]
